@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/06/15 18:42:14 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/06/15 19:48:08 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,11 @@
 
 # include <unistd.h>
 # include <string.h>
+# include <stdbool.h>
+# include <stdlib.h>
+# include <stdio.h>
+# include <limits.h>
+
 
 # define RED "\033[31m"
 # define YEL "\033[33m"
@@ -23,14 +28,14 @@
 
 typedef struct s_args
 {
-	int	number_of_coders;
-	int	time_to_burnout;
-	int	time_to_compile;
-	int	time_to_debug;
-	int	time_to_refactor;
-	int	number_of_compiles_required;
-	int	dongle_cooldown;
-	int	scheduler;
+	int		number_of_coders;
+	int		time_to_burnout;
+	int		time_to_compile;
+	int		time_to_debug;
+	int		time_to_refactor;
+	int		number_of_compiles_required;
+	int		dongle_cooldown;
+	bool	scheduler;
 }	t_args;
 
 int		parse_args(int argc, char **argv, t_args *args);
