@@ -15,9 +15,10 @@
 int	main(int argc, char **argv)
 {
 	t_args	args;
-	
+
 	if (parse_args(argc, argv, &args) == 1)
 		return (parse_err(), 1);
 	printf("%d\n", args.number_of_coders);
+	printf("%d\n", args.scheduler);
 	return (0);
 }
