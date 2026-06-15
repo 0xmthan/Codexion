@@ -1,0 +1,28 @@
+NAME = codexion
+
+CFLAGS = -Wall -Werror -Wextra
+
+SRC_DIR = src
+OBJ_DIR = obj
+
+SRCS = codexion.c arg_parse.c
+OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
+
+all: $(NAME)
+
+$(NAME): $(OBJS)
+	@cc $(CFLAGS) $(OBJS) -o $(NAME)
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(OBJ_DIR)
+	@cc $(CFLAGS) -c $< -o $@
+
+clean:
+	@rm -rf $(OBJ_DIR)
+
+fclean: clean
+	@rm -rf $(NAME)
+
+re: fclean all
+
+.PHONY: all clean fclean re
