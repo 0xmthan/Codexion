@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/06/15 19:48:08 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/05 10:44:59 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,7 @@ typedef struct s_args
 }	t_args;
 
 int		parse_args(int argc, char **argv, t_args *args);
-void	parse_err(void);
+int		parse_err(int err);
+int		ft_strlen(char *str);
 
 #endif

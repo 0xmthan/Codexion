@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 16:17:56 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/06/15 20:08:12 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/05 16:54:24 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static int	parse_scheduler(char *ch, t_args *args)
 		return (args->scheduler = fifo, 0);
 	if (!strcmp(ch, "edf"))
 		return (args->scheduler = edf, 0);
-	return (1);
+	return (8);
 }
 
 int	parse_args(int argc, char **argv, t_args *args)
@@ -48,7 +48,7 @@ int	parse_args(int argc, char **argv, t_args *args)
 	int		i;
 
 	if (argc != 9)
-		return (1);
+		return (-1);
 	p_args[0] = &args->number_of_coders;
 	p_args[1] = &args->time_to_burnout;
 	p_args[2] = &args->time_to_compile;
@@ -60,23 +60,30 @@ int	parse_args(int argc, char **argv, t_args *args)
 	while (i < 7)
 	{
 		*p_args[i] = parse_int(argv[i + 1]);
-		if (*p_args[i] == -1)
-			return (1);
-		i++;
+		if (*p_args[i++] == -1)
+			return (i);
 	}
 	return (parse_scheduler(argv[8], args));
 }
 
-void	parse_err(void)
+int	parse_err(int err)
 {
-	char	*msg;
+	static char	*msg[8] = {
+		"Invalid number_of_coders\n",
+		"Invalid time_to_burnout\n",
+		"Invalid time_to_compile\n",
+		"Invalid time_to_debug\n",
+		"Invalid time_to_refactor\n",
+		"Invalid number_of_compiles_required\n",
+		"Invalid dongle_cooldown\n",
+		"Invalid scheduler\n"
+	};
 
-	msg = RED "invalid args...\n\n"
-		CYN "usage: " YEL "./codexion " RST
-		"number_of_coders time_to_burnout time_to_compile"
-		"time_to_debug\ntime_to_refactor number_of_compiles_required "
-		"dongle_cooldown scheduler\n\n" RST
-		"check the " CYN "README" RST " for details\n"
-		"https://github.com/0xmthan/Codexion/blob/main/README.md\n";
-	write(2, msg, strlen(msg));
+	if (err == -1)
+		write(1, "usage: ./codexion number_of_coders time_to_burnout "
+			" time_to_compile time_to_debug\ntime_to_refactor"
+			" number_of_compiles_required dongle_cooldown scheduler\n", 153);
+	else if (err >= 1 && err <= 8)
+		write(1, msg[err - 1], ft_strlen(msg[err - 1]) + 1);
+	return (err);
 }
