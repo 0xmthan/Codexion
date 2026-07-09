@@ -6,24 +6,18 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/05 10:44:59 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/09 19:10:20 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CODEXION_H
 # define CODEXION_H
 
-# include <unistd.h>
 # include <string.h>
 # include <stdbool.h>
-# include <stdlib.h>
 # include <stdio.h>
 # include <limits.h>
-
-# define RED "\033[31m"
-# define YEL "\033[33m"
-# define CYN "\033[36m"
-# define RST "\033[0m"
+# include <pthread.h>
 
 enum e_scheduler
 {
@@ -42,6 +36,13 @@ typedef struct s_args
 	int					dongle_cooldown;
 	enum e_scheduler	scheduler;
 }	t_args;
+
+typedef struct s_coder
+{
+	int			coder_id;
+	pthread_t	thread;
+
+}	t_coder;
 
 int		parse_args(int argc, char **argv, t_args *args);
 int		parse_err(int err);

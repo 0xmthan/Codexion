@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 16:17:56 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/05 16:54:24 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/09 19:08:46 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,10 +80,10 @@ int	parse_err(int err)
 	};
 
 	if (err == -1)
-		write(1, "usage: ./codexion number_of_coders time_to_burnout "
-			" time_to_compile time_to_debug\ntime_to_refactor"
-			" number_of_compiles_required dongle_cooldown scheduler\n", 153);
+		printf("usage: ./codexion number_of_coders time_to_burnout"
+			" time_to_compile time_to_debug\n       time_to_refactor"
+			" number_of_compiles_required dongle_cooldown scheduler\n");
 	else if (err >= 1 && err <= 8)
-		write(1, msg[err - 1], ft_strlen(msg[err - 1]) + 1);
+		printf("%s", msg[err - 1]);
 	return (err);
 }
