@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/11 22:20:08 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/11 23:02:28 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,8 +47,8 @@ typedef struct s_usb
 typedef struct s_coder
 {
 	int				coder_id;
-	struct s_usb	left_usb;
-	struct s_usb	right_usb;
+	struct s_usb	*left_usb;
+	struct s_usb	*right_usb;
 	struct s_arg	*args;
 	pthread_t		thread;
 }	t_coder;
