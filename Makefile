@@ -5,7 +5,7 @@ CFLAGS = -g -O0 -Wall -Werror -Wextra
 SRC_DIR = src
 OBJ_DIR = obj
 
-SRCS = codexion.c arg_parse.c utils.c
+SRCS = codexion.c arg_parse.c init.c
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)

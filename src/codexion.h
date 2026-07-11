@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/09 19:10:20 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/11 20:22:11 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ enum e_scheduler
 	edf
 };
 
-typedef struct s_args
+typedef struct s_arg
 {
 	int					number_of_coders;
 	int					time_to_burnout;
@@ -35,17 +35,25 @@ typedef struct s_args
 	int					number_of_compiles_required;
 	int					dongle_cooldown;
 	enum e_scheduler	scheduler;
-}	t_args;
+}	t_arg;
+
+typedef struct s_usb
+{
+	int				usb_id;
+	pthread_mutex_t	usb;
+}	t_usb;
 
 typedef struct s_coder
 {
-	int			coder_id;
-	pthread_t	thread;
-
+	int				coder_id;
+	struct s_usb	left_usb;
+	struct s_usb	right_usb;
+	struct s_arg	*args;
+	pthread_t		thread;
 }	t_coder;
 
-int		parse_args(int argc, char **argv, t_args *args);
+int		parse_args(int argc, char **argv, t_arg *args);
+int		init_coders(t_arg args, t_coder **coders);
 int		parse_err(int err);
-int		ft_strlen(char *str);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 16:17:56 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/09 19:08:46 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/11 21:25:30 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ static int	parse_int(char *ch)
 	return (res);
 }
 
-static int	parse_scheduler(char *ch, t_args *args)
+static int	parse_scheduler(char *ch, t_arg *args)
 {
 	if (!strcmp(ch, "fifo"))
 		return (args->scheduler = fifo, 0);
@@ -42,7 +42,7 @@ static int	parse_scheduler(char *ch, t_args *args)
 	return (8);
 }
 
-int	parse_args(int argc, char **argv, t_args *args)
+int	parse_args(int argc, char **argv, t_arg *args)
 {
 	int		*p_args[7];
 	int		i;
