@@ -26,3 +26,7 @@ All arguments are mandatory.
 
 - `fifo` means First In, First Out: the dongle is granted to the coder whose request arrived first.
 - `edf` means Earliest Deadline First with `deadline = last_compile_start + time_to_burnout`.
+
+### Resources
+
+- [DINING-PHILOSOPHERS PROBLEM: SIMPLIFIED - Youtube](https://www.youtube.com/watch?v=VSkvwzqo-Pk)

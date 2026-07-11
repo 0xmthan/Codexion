@@ -1,6 +1,6 @@
 NAME = codexion
 
-CFLAGS = -g -O0 -Wall -Werror -Wextra
+CFLAGS = -g -O0 -fsanitize=address -Wall -Werror -Wextra
 
 SRC_DIR = src
 OBJ_DIR = obj
