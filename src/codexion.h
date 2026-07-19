@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/19 22:59:02 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/19 23:39:08 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,11 +19,20 @@
 # include <limits.h>
 # include <pthread.h>
 # include <stdlib.h>
+# include <unistd.h> // usleep
 
 enum e_scheduler
 {
 	fifo,
 	edf
+};
+
+enum e_coder_action
+{
+	debug,
+	refactor,
+	compile,
+	dongle
 };
 
 typedef struct s_arg
@@ -60,5 +69,7 @@ int		parse_args(int argc, char **argv, t_arg *args);
 int		init_coders(t_arg args, t_coder **coders);
 void	*coder_todo(void *coder);
 int		parse_err(int err);
+int		coder_debug(t_coder *coder);
+int		burnout_check(t_coder *coder);
 
 #endif
