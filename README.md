@@ -30,3 +30,4 @@ All arguments are mandatory.
 ### Resources
 
 - [DINING-PHILOSOPHERS PROBLEM: SIMPLIFIED - Youtube](https://www.youtube.com/watch?v=VSkvwzqo-Pk)
+- man clock_gettime

@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/19 23:39:08 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/20 00:29:37 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,6 +20,8 @@
 # include <pthread.h>
 # include <stdlib.h>
 # include <unistd.h> // usleep
+
+typedef long long	t_time;
 
 enum e_scheduler
 {
@@ -45,6 +47,7 @@ typedef struct s_arg
 	int					number_of_compiles_required;
 	int					dongle_cooldown;
 	int					have_burnout;
+	t_time				start_time;
 	enum e_scheduler	scheduler;
 	pthread_mutex_t		printf_mutex;
 	pthread_mutex_t		have_burnout_mutex;
@@ -71,5 +74,6 @@ void	*coder_todo(void *coder);
 int		parse_err(int err);
 int		coder_debug(t_coder *coder);
 int		burnout_check(t_coder *coder);
+t_time	get_time(t_time start_time);
 
 #endif

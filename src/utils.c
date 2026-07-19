@@ -1,0 +1,24 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   utils.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
+/*   Updated: 2026/07/20 00:33:19 by mtaheri          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "codexion.h"
+
+t_time	get_time(t_time start_time)
+{
+	struct timespec	ts;
+
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	if (start_time == -1)
+		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000);
+	else
+		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000 - start_time);
+}

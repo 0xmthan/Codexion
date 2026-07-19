@@ -6,13 +6,11 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/19 23:35:58 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/20 00:28:55 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <pthread.h>
-#include <stdio.h>
 
 int	burnout_check(t_coder *coder)
 {
@@ -27,10 +25,10 @@ void	*coder_todo(void *v_coder)
 	t_coder	*coder;
 
 	coder = (t_coder *)v_coder;
-	while(1)
+	while (1)
 	{
-		if (!coder_debug(coder))
-			break;
+		if (coder_debug(coder))
+			break ;
 	}
 	return (NULL);
 }
