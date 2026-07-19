@@ -6,17 +6,11 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 20:21:27 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/11 23:08:44 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/19 22:31:47 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-
-void	*coder_todo()
-{
-	printf("test\n");
-	return (NULL);
-}
 
 static t_usb	*make_usb_list(int count)
 {
@@ -46,6 +40,7 @@ int	init_coders(t_arg args, t_coder **coders)
 	usb_list = make_usb_list(args.number_of_coders);
 	if (!usb_list)
 		return (1);
+	pthread_mutex_init(&args.printf_mutex, NULL);
 	i = -1;
 	while (++i < args.number_of_coders)
 	{
@@ -53,7 +48,7 @@ int	init_coders(t_arg args, t_coder **coders)
 		(*coders)[i].args = &args;
 		(*coders)[i].left_usb = &usb_list[i];
 		(*coders)[i].right_usb = &usb_list[(i + 1) % args.number_of_coders];
-		pthread_create(&(*coders)[i].thread, NULL, coder_todo, NULL);
+		pthread_create(&(*coders)[i].thread, NULL, coder_todo, &(*coders)[i]);
 	}
 	i = -1;
 	while (++i < args.number_of_coders)

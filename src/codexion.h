@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/11 23:02:28 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/19 19:57:53 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ typedef struct s_arg
 	int					number_of_compiles_required;
 	int					dongle_cooldown;
 	enum e_scheduler	scheduler;
+	pthread_mutex_t		printf_mutex;
 }	t_arg;
 
 typedef struct s_usb
@@ -55,6 +56,7 @@ typedef struct s_coder
 
 int		parse_args(int argc, char **argv, t_arg *args);
 int		init_coders(t_arg args, t_coder **coders);
+void	*coder_todo(void *coder);
 int		parse_err(int err);
 
 #endif
