@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/19 19:57:53 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/19 22:59:02 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 # include <stdio.h>
 # include <limits.h>
 # include <pthread.h>
-#include <stdlib.h>
+# include <stdlib.h>
 
 enum e_scheduler
 {
@@ -35,8 +35,10 @@ typedef struct s_arg
 	int					time_to_refactor;
 	int					number_of_compiles_required;
 	int					dongle_cooldown;
+	int					have_burnout;
 	enum e_scheduler	scheduler;
 	pthread_mutex_t		printf_mutex;
+	pthread_mutex_t		have_burnout_mutex;
 }	t_arg;
 
 typedef struct s_usb

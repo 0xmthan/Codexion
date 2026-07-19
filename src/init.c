@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 20:21:27 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/19 22:31:47 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/19 22:58:02 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,11 +15,11 @@
 static t_usb	*make_usb_list(int count)
 {
 	t_usb	*usb_list;
-	int	i;
+	int		i;
 
 	usb_list = malloc(count * sizeof(t_usb));
 	if (!usb_list)
-		  return (NULL);
+		return (NULL);
 	i = -1;
 	while (++i < count)
 	{
@@ -31,8 +31,8 @@ static t_usb	*make_usb_list(int count)
 
 int	init_coders(t_arg args, t_coder **coders)
 {
-	int	i;
-	t_usb *usb_list;
+	int		i;
+	t_usb	*usb_list;
 
 	*coders = malloc(args.number_of_coders * sizeof(t_coder));
 	if (!(*coders))
