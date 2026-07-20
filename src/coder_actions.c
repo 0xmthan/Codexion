@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 23:03:44 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/20 17:42:18 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/20 18:05:05 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,9 +53,16 @@ int	coder_compile(t_coder *coder)
 {
 	if (burnout_check(coder))
 		return (1);
-	pthread_mutex_lock(&coder->left_usb->usb);
+	if (coder->coder_id % 2 != 0)
+	{
+		pthread_mutex_lock(&coder->left_usb->usb);
+		pthread_mutex_lock(&coder->right_usb->usb);
+	} else
+	{
+		pthread_mutex_lock(&coder->right_usb->usb);	
+		pthread_mutex_lock(&coder->left_usb->usb);
+	}
 	print_coder_action(coder, dongle);
-	pthread_mutex_lock(&coder->right_usb->usb);
 	print_coder_action(coder, dongle);
 	usleep(coder->args->time_to_compile * 1000);
 	pthread_mutex_lock(&coder->compile_mutex);
