@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 23:03:44 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/20 16:57:21 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/20 17:42:18 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	print_coder_action(t_coder *coder, enum e_coder_action action)
 	else if (action == refactor)
 		printf("%lld %d is refactoring\n", time, coder->coder_id);
 	else if (action == compile)
-		printf("%lld %d is compiling\n", time, coder->coder_id);
+		printf("%lld %d is compiling (%d) (%lld)\n", time, coder->coder_id, coder->compile_count, coder->last_compile);
 	else if (action == dongle)
 		printf("%lld %d has taken a dongle\n", time, coder->coder_id);
 	else if (action == burnout)
@@ -51,7 +51,20 @@ int	coder_refactor(t_coder *coder)
 
 int	coder_compile(t_coder *coder)
 {
-	if (burnout_check(coder) || print_coder_action(coder, compile))
+	if (burnout_check(coder))
 		return (1);
-	return (usleep(coder->args->time_to_compile * 1000), 0);
+	pthread_mutex_lock(&coder->left_usb->usb);
+	print_coder_action(coder, dongle);
+	pthread_mutex_lock(&coder->right_usb->usb);
+	print_coder_action(coder, dongle);
+	usleep(coder->args->time_to_compile * 1000);
+	pthread_mutex_lock(&coder->compile_mutex);
+	coder->last_compile = get_time(coder->args->start_time);
+	(coder->compile_count)++;
+	pthread_mutex_unlock(&coder->compile_mutex);
+	pthread_mutex_unlock(&coder->left_usb->usb);
+	pthread_mutex_unlock(&coder->right_usb->usb);
+	if (print_coder_action(coder, compile))
+		return (1);
+	return (0);
 }
