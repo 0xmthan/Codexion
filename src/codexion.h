@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/21 16:10:06 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/21 16:29:43 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ typedef struct s_coder
 	t_usb			*right_usb;
 	t_arg			*args;
 	t_time			last_compile;
-	pthread_mutex_t compile_mutex;
+	pthread_mutex_t	compile_mutex;
 	pthread_t		thread;
 }	t_coder;
 

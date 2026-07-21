@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 23:03:44 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/20 18:05:05 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/21 16:31:53 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ int	print_coder_action(t_coder *coder, enum e_coder_action action)
 	else if (action == refactor)
 		printf("%lld %d is refactoring\n", time, coder->coder_id);
 	else if (action == compile)
-		printf("%lld %d is compiling (%d) (%lld)\n", time, coder->coder_id, coder->compile_count, coder->last_compile);
+		printf("%lld %d is compiling\n", time, coder->coder_id);
 	else if (action == dongle)
 		printf("%lld %d has taken a dongle\n", time, coder->coder_id);
 	else if (action == burnout)
@@ -57,9 +57,10 @@ int	coder_compile(t_coder *coder)
 	{
 		pthread_mutex_lock(&coder->left_usb->usb);
 		pthread_mutex_lock(&coder->right_usb->usb);
-	} else
+	}
+	else
 	{
-		pthread_mutex_lock(&coder->right_usb->usb);	
+		pthread_mutex_lock(&coder->right_usb->usb);
 		pthread_mutex_lock(&coder->left_usb->usb);
 	}
 	print_coder_action(coder, dongle);

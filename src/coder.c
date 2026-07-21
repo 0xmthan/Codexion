@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/21 15:13:23 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/21 16:29:07 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,6 @@ static t_usb	*make_usb_list(int count)
 	}
 	return (usb_list);
 }
-
 
 int	init_coders(t_arg *args, t_coder **coders)
 {

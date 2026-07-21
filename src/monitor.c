@@ -6,19 +6,20 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 13:04:59 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/21 16:21:31 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/21 16:28:31 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-static	int check_coder(t_coder *coder)
+static int	check_coder(t_coder *coder)
 {
-	t_arg *args;
+	t_arg	*args;
 
 	args = coder->args;
 	pthread_mutex_lock(&coder->compile_mutex);
-	if (get_time(args->start_time) - coder->last_compile >= args->time_to_burnout)
+	if (get_time(args->start_time)
+		- coder->last_compile >= args->time_to_burnout)
 	{
 		print_coder_action(coder, burnout);
 		pthread_mutex_lock(&coder->args->have_burnout_mutex);
@@ -31,25 +32,25 @@ static	int check_coder(t_coder *coder)
 
 void	*monitor(void *v_coders)
 {
-	t_coder *coders;
-	int i;
+	t_coder	*coders;
+	int		i;
 
 	coders = *(t_coder **)v_coders;
 	i = -1;
-	while (1) {
+	while (1)
+	{
 		i++;
 		if (i == coders[0].args->number_of_coders)
 			i = 0;
 		if (check_coder(&coders[i]))
 			break ;
-	usleep(900000);
-}
+		usleep(900000);
+	}
 	return (NULL);
 }
 
-int init_monitor_thread(pthread_t **monitor_thread, t_coder **coders)
+int	init_monitor_thread(pthread_t **monitor_thread, t_coder **coders)
 {
-	(void) coders;
 	*monitor_thread = malloc(sizeof(pthread_t));
 	if (!*monitor_thread)
 		return (1);
