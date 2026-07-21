@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/21 15:13:02 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/21 16:10:06 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ int		coder_compile(t_coder *coder);
 int		burnout_check(t_coder *coder);
 int		init_monitor_thread(pthread_t **monitor_thread, t_coder **coders);
 int		join_all_threads(t_coder **coders, pthread_t *monitor_thread);
+int		print_coder_action(t_coder *coder, enum e_coder_action action);
 t_time	get_time(t_time start_time);
 
 #endif
