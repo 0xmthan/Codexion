@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 13:04:59 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/21 16:28:31 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/21 22:30:33 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,32 @@ static int	check_coder(t_coder *coder)
 	return (pthread_mutex_unlock(&coder->compile_mutex), 0);
 }
 
+int	is_all_eaten_enough(t_coder **coders)
+{
+	int	i;
+	int	coders_done;
+	t_arg	*args;
+
+	i = -1;
+	coders_done = 0;
+	args = coders[0]->args;
+	while (++i < coders[0]->args->number_of_coders)
+	{
+		pthread_mutex_lock(&(*coders)[i].compile_mutex);
+		if ((*coders)[i].compile_count >= args->number_of_compiles_required)
+			coders_done++;
+		pthread_mutex_unlock(&(*coders)[i].compile_mutex);
+	}
+	if (coders_done == args->number_of_coders)
+		{
+			pthread_mutex_lock(&args->have_burnout_mutex);
+			args->have_burnout = 1;
+			pthread_mutex_unlock(&args->have_burnout_mutex);
+			return (1);
+		}
+	return (0);
+}
+
 void	*monitor(void *v_coders)
 {
 	t_coder	*coders;
@@ -44,7 +70,9 @@ void	*monitor(void *v_coders)
 			i = 0;
 		if (check_coder(&coders[i]))
 			break ;
-		usleep(900000);
+		if (is_all_eaten_enough(&coders))
+			break ;
+		usleep(2000);
 	}
 	return (NULL);
 }
