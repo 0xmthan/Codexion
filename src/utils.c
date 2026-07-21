@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/20 00:33:19 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/21 15:21:09 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,4 +21,17 @@ t_time	get_time(t_time start_time)
 		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000);
 	else
 		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000 - start_time);
+}
+
+int	join_all_threads(t_coder **coders, pthread_t *monitor_thread)
+{
+	int i;
+
+	i = -1;
+	while (++i < coders[0]->args->number_of_coders)
+		if (pthread_join((*coders)[i].thread, NULL))
+			return (1);
+	if (pthread_join(*monitor_thread, NULL))
+		return (1);
+	return (0);
 }

@@ -5,8 +5,8 @@ CFLAGS = -g -O0 -fsanitize=address -Wall -Werror -Wextra
 SRC_DIR = src
 OBJ_DIR = obj
 
-SRCS = codexion.c arg_parse.c init.c coder.c coder_actions.c \
-	   utils.c
+SRCS = codexion.c arg_parse.c coder.c coder_actions.c \
+	   utils.c monitor.c
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)
