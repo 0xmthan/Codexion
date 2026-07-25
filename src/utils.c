@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 14:24:06 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 17:08:07 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,15 +47,39 @@ void	coder_release_dongles(t_coder *coder)
 	pthread_mutex_unlock(&coder->right_usb->usb);
 }
 
-int	join_all_threads(t_coder **coders, pthread_t *monitor_thread)
+int	join_all_threads(t_coder **coders)
 {
-	int	i;
+	int		i;
+	t_arg	*args;
 
 	i = -1;
+	args = coders[0]->args;
 	while (++i < coders[0]->args->number_of_coders)
 		if (pthread_join((*coders)[i].thread, NULL))
 			return (1);
-	if (pthread_join(*monitor_thread, NULL))
+	if (pthread_join(*args->monitor_thread, NULL))
 		return (1);
 	return (0);
+}
+
+int	free_destroy(t_coder **coders)
+{
+	int		i;
+	t_arg	*args;
+	int		return_val;
+
+	return_val = 0;
+	args = coders[0]->args;
+	i = -1;
+	while (++i < args->number_of_coders)
+		return_val += pthread_mutex_destroy(&(*coders)[i].compile_mutex);
+	i = -1;
+	while (++i < args->number_of_coders)
+		return_val += pthread_mutex_destroy(&args->usb_list[i].usb);
+	return_val += pthread_mutex_destroy(&args->have_burnout_mutex);
+	return_val += pthread_mutex_destroy(&args->printf_mutex);
+	free(args->monitor_thread);
+	free(args->usb_list);
+	free(*coders);
+	return (return_val);
 }

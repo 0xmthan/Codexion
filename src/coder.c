@@ -6,12 +6,11 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 14:20:38 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 16:49:58 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-#include <stdio.h>
 
 int	burnout_check(t_coder *coder)
 {
@@ -60,23 +59,24 @@ static t_usb	*make_usb_list(int count)
 int	init_coders(t_arg *args, t_coder **coders)
 {
 	int		i;
-	t_usb	*usb_list;
+	int		n;
 
 	*coders = malloc(args->number_of_coders * sizeof(t_coder));
 	if (!(*coders))
 		return (1);
-	usb_list = make_usb_list(args->number_of_coders);
-	if (!usb_list)
+	args->usb_list = make_usb_list(args->number_of_coders);
+	if (!args->usb_list)
 		return (1);
 	pthread_mutex_init(&args->printf_mutex, NULL);
 	pthread_mutex_init(&args->have_burnout_mutex, NULL);
+	n = args->number_of_coders;
 	i = -1;
-	while (++i < args->number_of_coders)
+	while (++i < n)
 	{
 		(*coders)[i].coder_id = i + 1;
 		(*coders)[i].args = args;
-		(*coders)[i].left_usb = &usb_list[i];
-		(*coders)[i].right_usb = &usb_list[(i + 1) % args->number_of_coders];
+		(*coders)[i].left_usb = &args->usb_list[i];
+		(*coders)[i].right_usb = &args->usb_list[(i + 1) % n];
 		(*coders)[i].compile_count = 0;
 		(*coders)[i].last_compile = 0;
 		pthread_mutex_init(&(*coders)[i].compile_mutex, NULL);
