@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/21 17:14:34 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 12:04:44 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ enum e_coder_action
 	refactor,
 	compile,
 	dongle,
+	dongle_x2,
 	burnout
 };
 
