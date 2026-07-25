@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 13:04:59 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/21 22:30:33 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/24 14:15:10 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ static int	check_coder(t_coder *coder)
 
 int	is_all_eaten_enough(t_coder **coders)
 {
-	int	i;
-	int	coders_done;
+	int		i;
+	int		coders_done;
 	t_arg	*args;
 
 	i = -1;
@@ -47,12 +47,12 @@ int	is_all_eaten_enough(t_coder **coders)
 		pthread_mutex_unlock(&(*coders)[i].compile_mutex);
 	}
 	if (coders_done == args->number_of_coders)
-		{
-			pthread_mutex_lock(&args->have_burnout_mutex);
-			args->have_burnout = 1;
-			pthread_mutex_unlock(&args->have_burnout_mutex);
-			return (1);
-		}
+	{
+		pthread_mutex_lock(&args->have_burnout_mutex);
+		args->have_burnout = 1;
+		pthread_mutex_unlock(&args->have_burnout_mutex);
+		return (1);
+	}
 	return (0);
 }
 
