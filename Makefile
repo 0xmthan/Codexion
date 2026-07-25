@@ -14,7 +14,7 @@ all: $(NAME)
 $(NAME): $(OBJS)
 	@cc $(CFLAGS) $(OBJS) -o $(NAME)
 
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c $(SRC_DIR)/codexion.h
 	@mkdir -p $(OBJ_DIR)
 	@cc $(CFLAGS) -c $< -o $@
 

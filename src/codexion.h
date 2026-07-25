@@ -85,6 +85,7 @@ int		init_monitor_thread(pthread_t **monitor_thread, t_coder **coders);
 int		join_all_threads(t_coder **coders, pthread_t *monitor_thread);
 int		print_coder_action(t_coder *coder, enum e_coder_action action);
 int		is_all_eaten_enough(t_coder **coders);
+void	coder_release_dongles(t_coder *coder);
 t_time	get_time(t_time start_time);
 
 #endif

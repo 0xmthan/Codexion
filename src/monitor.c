@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 13:04:59 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/24 14:15:10 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 14:06:20 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,19 +60,19 @@ void	*monitor(void *v_coders)
 {
 	t_coder	*coders;
 	int		i;
+	int		n;
 
 	coders = *(t_coder **)v_coders;
-	i = -1;
+	n = coders[0].args->number_of_coders;
 	while (1)
 	{
-		i++;
-		if (i == coders[0].args->number_of_coders)
-			i = 0;
-		if (check_coder(&coders[i]))
-			break ;
+		i = -1;
+		while (++i < n)
+			if (check_coder(&coders[i]))
+				return (NULL);
 		if (is_all_eaten_enough(&coders))
 			break ;
-		usleep(2000);
+		usleep(1000);
 	}
 	return (NULL);
 }

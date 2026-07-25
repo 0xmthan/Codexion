@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/21 16:29:25 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 14:06:13 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,12 @@ t_time	get_time(t_time start_time)
 		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000);
 	else
 		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000 - start_time);
+}
+
+void	coder_release_dongles(t_coder *coder)
+{
+	pthread_mutex_unlock(&coder->left_usb->usb);
+	pthread_mutex_unlock(&coder->right_usb->usb);
 }
 
 int	join_all_threads(t_coder **coders, pthread_t *monitor_thread)

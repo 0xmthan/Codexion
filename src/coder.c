@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/24 14:17:34 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 14:06:48 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ int	init_coders(t_arg *args, t_coder **coders)
 	i = -1;
 	while (++i < args->number_of_coders)
 	{
-		(*coders)[i].coder_id = i;
+		(*coders)[i].coder_id = i + 1;
 		(*coders)[i].args = args;
 		(*coders)[i].left_usb = &usb_list[i];
 		(*coders)[i].right_usb = &usb_list[(i + 1) % args->number_of_coders];
