@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 23:03:44 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 13:37:09 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 14:23:11 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,11 +29,6 @@ int	print_coder_action(t_coder *coder, enum e_coder_action action)
 		printf("%lld %d is compiling\n", time, coder->coder_id);
 	else if (action == dongle)
 		printf("%lld %d has taken a dongle\n", time, coder->coder_id);
-	else if (action == dongle_x2)
-	{
-		printf("%lld %d has taken a dongle\n", time, coder->coder_id);
-		printf("%lld %d has taken a dongle\n", time, coder->coder_id);
-	}
 	else if (action == burnout)
 		printf("%lld %d burned out\n", time, coder->coder_id);
 	pthread_mutex_unlock(&coder->args->printf_mutex);
@@ -71,17 +66,7 @@ int	coder_compile(t_coder *coder)
 		return (1);
 	if (coder->left_usb == coder->right_usb)
 		return (single_coder_compile(coder));
-	if (coder->coder_id % 2 != 0)
-	{
-		pthread_mutex_lock(&coder->left_usb->usb);
-		pthread_mutex_lock(&coder->right_usb->usb);
-	}
-	else
-	{
-		pthread_mutex_lock(&coder->right_usb->usb);
-		pthread_mutex_lock(&coder->left_usb->usb);
-	}
-	print_coder_action(coder, dongle_x2);
+	coder_take_dongles(coder);
 	usleep(coder->args->time_to_compile * 1000);
 	pthread_mutex_lock(&coder->compile_mutex);
 	coder->last_compile = get_time(coder->args->start_time);
