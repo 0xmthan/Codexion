@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 17:08:07 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 20:23:36 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,28 +23,36 @@ t_time	get_time(t_time start_time)
 		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000 - start_time);
 }
 
-void	coder_take_dongles(t_coder *coder)
+int	coder_take_dongles(t_coder *coder)
 {
+	t_usb	*first;
+	t_usb	*second;
+
 	if (coder->coder_id % 2 != 0)
 	{
-		pthread_mutex_lock(&coder->left_usb->usb);
-		print_coder_action(coder, dongle);
-		pthread_mutex_lock(&coder->right_usb->usb);
-		print_coder_action(coder, dongle);
+		first = coder->left_usb;
+		second = coder->right_usb;
 	}
 	else
 	{
-		pthread_mutex_lock(&coder->right_usb->usb);
-		print_coder_action(coder, dongle);
-		pthread_mutex_lock(&coder->left_usb->usb);
-		print_coder_action(coder, dongle);
+		first = coder->right_usb;
+		second = coder->left_usb;
 	}
+	if (usb_acquire(first, coder))
+		return (1);
+	if (print_coder_action(coder, dongle))
+		return (usb_release(first, coder), 1);
+	if (usb_acquire(second, coder))
+		return (usb_release(first, coder), 1);
+	if (print_coder_action(coder, dongle))
+		return (usb_release(first, coder), usb_release(second, coder), 1);
+	return (0);
 }
 
 void	coder_release_dongles(t_coder *coder)
 {
-	pthread_mutex_unlock(&coder->left_usb->usb);
-	pthread_mutex_unlock(&coder->right_usb->usb);
+	usb_release(coder->left_usb, coder);
+	usb_release(coder->right_usb, coder);
 }
 
 int	join_all_threads(t_coder **coders)
@@ -75,7 +83,11 @@ int	free_destroy(t_coder **coders)
 		return_val += pthread_mutex_destroy(&(*coders)[i].compile_mutex);
 	i = -1;
 	while (++i < args->number_of_coders)
-		return_val += pthread_mutex_destroy(&args->usb_list[i].usb);
+	{
+		return_val += pthread_mutex_destroy(&args->usb_list[i].lock);
+		return_val += pthread_cond_destroy(&args->usb_list[i].cond);
+		free(args->usb_list[i].queue.items);
+	}
 	return_val += pthread_mutex_destroy(&args->have_burnout_mutex);
 	return_val += pthread_mutex_destroy(&args->printf_mutex);
 	free(args->monitor_thread);

@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 23:03:44 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 14:23:11 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 20:23:58 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,9 @@ int	print_coder_action(t_coder *coder, enum e_coder_action action)
 {
 	t_time	time;
 
-	if (action != burnout)
-		if (burnout_check(coder))
-			return (1);
 	pthread_mutex_lock(&coder->args->printf_mutex);
+	if (action != burnout && burnout_check(coder))
+		return (pthread_mutex_unlock(&coder->args->printf_mutex), 1);
 	time = get_time(coder->args->start_time);
 	if (action == debug)
 		printf("%lld %d is debugging\n", time, coder->coder_id);
@@ -51,12 +50,12 @@ int	coder_refactor(t_coder *coder)
 
 static int	single_coder_compile(t_coder *coder)
 {
-	pthread_mutex_lock(&coder->left_usb->usb);
+	pthread_mutex_lock(&coder->left_usb->lock);
 	if (print_coder_action(coder, dongle))
-		return (pthread_mutex_unlock(&coder->left_usb->usb), 1);
+		return (pthread_mutex_unlock(&coder->left_usb->lock), 1);
 	while (!burnout_check(coder))
 		usleep(500);
-	pthread_mutex_unlock(&coder->left_usb->usb);
+	pthread_mutex_unlock(&coder->left_usb->lock);
 	return (1);
 }
 
@@ -66,14 +65,14 @@ int	coder_compile(t_coder *coder)
 		return (1);
 	if (coder->left_usb == coder->right_usb)
 		return (single_coder_compile(coder));
-	coder_take_dongles(coder);
-	usleep(coder->args->time_to_compile * 1000);
+	if (coder_take_dongles(coder))
+		return (1);
 	pthread_mutex_lock(&coder->compile_mutex);
 	coder->last_compile = get_time(coder->args->start_time);
 	coder->compile_count++;
 	pthread_mutex_unlock(&coder->compile_mutex);
 	if (print_coder_action(coder, compile))
 		return (coder_release_dongles(coder), 1);
-	usleep(coder->args->dongle_cooldown * 1000);
+	usleep(coder->args->time_to_compile * 1000);
 	return (coder_release_dongles(coder), 0);
 }

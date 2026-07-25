@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 13:04:59 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 17:37:12 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 20:16:36 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,10 @@ static int	check_coder(t_coder *coder)
 	if (get_time(args->start_time)
 		- coder->last_compile >= args->time_to_burnout)
 	{
-		print_coder_action(coder, burnout);
 		pthread_mutex_lock(&coder->args->have_burnout_mutex);
 		coder->args->have_burnout = 1;
 		pthread_mutex_unlock(&coder->args->have_burnout_mutex);
+		print_coder_action(coder, burnout);
 		return (pthread_mutex_unlock(&coder->compile_mutex), 1);
 	}
 	return (pthread_mutex_unlock(&coder->compile_mutex), 0);

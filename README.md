@@ -30,4 +30,6 @@ All arguments are mandatory.
 ### Resources
 
 - [DINING-PHILOSOPHERS PROBLEM: SIMPLIFIED - Youtube](https://www.youtube.com/watch?v=VSkvwzqo-Pk)
+- [pthread @ k1m07s01 w/ ysumeral](https://github.com/0xmthan/griffonnage/blob/main/pthread.c)
 - man clock_gettime
+- man pthread_cond_init, man pthread_cond_wait

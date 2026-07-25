@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 16:49:58 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/25 20:14:57 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,16 @@ static t_usb	*make_usb_list(int count)
 	while (++i < count)
 	{
 		usb_list[i].usb_id = i;
-		pthread_mutex_init(&usb_list[i].usb, NULL);
+		usb_list[i].held = 0;
+		usb_list[i].next_seq = 0;
+		usb_list[i].available_at = 0;
+		usb_list[i].queue.size = 0;
+		usb_list[i].queue.capacity = count;
+		usb_list[i].queue.items = malloc(sizeof(t_request) * count);
+		if (!usb_list[i].queue.items)
+			return (NULL);
+		pthread_mutex_init(&usb_list[i].lock, NULL);
+		pthread_cond_init(&usb_list[i].cond, NULL);
 	}
 	return (usb_list);
 }
@@ -62,7 +71,7 @@ int	init_coders(t_arg *args, t_coder **coders)
 	int		n;
 
 	*coders = malloc(args->number_of_coders * sizeof(t_coder));
-	if (!(*coders))
+	if (!*coders)
 		return (1);
 	args->usb_list = make_usb_list(args->number_of_coders);
 	if (!args->usb_list)
