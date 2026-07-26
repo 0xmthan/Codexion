@@ -6,7 +6,7 @@ SRC_DIR = src
 OBJ_DIR = obj
 
 SRCS = codexion.c arg_parse.c coder.c coder_actions.c \
-	   utils.c monitor.c
+	   utils.c monitor.c pqueue.c scheduler.c
 OBJS = $(SRCS:%.c=$(OBJ_DIR)/%.o)
 
 all: $(NAME)

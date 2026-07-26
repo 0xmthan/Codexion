@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 20:23:36 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/26 14:37:11 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,11 +38,11 @@ int	coder_take_dongles(t_coder *coder)
 		first = coder->right_usb;
 		second = coder->left_usb;
 	}
-	if (usb_acquire(first, coder))
+	if (usb_take(first, coder))
 		return (1);
 	if (print_coder_action(coder, dongle))
 		return (usb_release(first, coder), 1);
-	if (usb_acquire(second, coder))
+	if (usb_take(second, coder))
 		return (usb_release(first, coder), 1);
 	if (print_coder_action(coder, dongle))
 		return (usb_release(first, coder), usb_release(second, coder), 1);

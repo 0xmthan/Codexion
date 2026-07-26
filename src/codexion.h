@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 16:56:42 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/26 14:37:20 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,8 @@
 # include <stdlib.h>
 # include <unistd.h> // usleep
 
-typedef long long	t_time;
+typedef long long		t_time;
+typedef struct s_coder	t_coder;
 
 enum e_scheduler
 {
@@ -38,10 +39,29 @@ enum e_coder_action
 	burnout
 };
 
+typedef struct s_request
+{
+	t_coder		*coder;
+	t_time		deadline;
+	long long	seq;
+}	t_request;
+
+typedef struct s_pqueue
+{
+	t_request	*items;
+	int			size;
+	int			capacity;
+}	t_pqueue;
+
 typedef struct s_usb
 {
 	int				usb_id;
-	pthread_mutex_t	usb;
+	pthread_mutex_t	lock;
+	pthread_cond_t	cond;
+	int				held;
+	long long		next_seq;
+	t_time			available_at;
+	t_pqueue		queue;
 }	t_usb;
 
 typedef struct s_arg
@@ -62,7 +82,7 @@ typedef struct s_arg
 	pthread_mutex_t		have_burnout_mutex;
 }	t_arg;
 
-typedef struct s_coder
+struct s_coder
 {
 	int				coder_id;
 	int				compile_count;
@@ -72,7 +92,7 @@ typedef struct s_coder
 	t_time			last_compile;
 	pthread_mutex_t	compile_mutex;
 	pthread_t		thread;
-}	t_coder;
+};
 
 int		parse_args(int argc, char **argv, t_arg *args);
 int		init_coders(t_arg *args, t_coder **coders);
@@ -86,9 +106,13 @@ int		init_monitor_thread(pthread_t **monitor_thread, t_coder **coders);
 int		join_all_threads(t_coder **coders);
 int		print_coder_action(t_coder *coder, enum e_coder_action action);
 int		is_all_eaten_enough(t_coder **coders);
-void	coder_take_dongles(t_coder *coder);
+int		coder_take_dongles(t_coder *coder);
 void	coder_release_dongles(t_coder *coder);
 int		free_destroy(t_coder **coders);
+void	pqueue_push(t_pqueue *pq, t_request req, enum e_scheduler s);
+void	pqueue_pop(t_pqueue *pq, enum e_scheduler s);
+int		usb_take(t_usb *usb, t_coder *coder);
+void	usb_release(t_usb *usb, t_coder *coder);
 t_time	get_time(t_time start_time);
 
 #endif

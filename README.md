@@ -33,3 +33,5 @@ All arguments are mandatory.
 - [pthread @ k1m07s01 w/ ysumeral](https://github.com/0xmthan/griffonnage/blob/main/pthread.c)
 - man clock_gettime
 - man pthread_cond_init, man pthread_cond_wait
+- [pthread_cond w/ claude](https://github.com/0xmthan/griffonnage/blob/main/pthread_cond.c)
+- [C Program to Implement Priority Queue - geeksforgeeks](https://www.geeksforgeeks.org/c/c-program-to-implement-priority-queue/)
