@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/25 17:59:32 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/26 12:51:34 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/31 20:15:21 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,56 +23,57 @@ static t_request	build_request(t_coder *coder)
 	return (req);
 }
 
-static void	usb_wait(t_usb *usb, t_time wait_ms)
+static long long	usb_register(t_usb *usb, t_request req, t_coder *coder)
 {
-	struct timespec	ts;
-
-	if (wait_ms > 20 || wait_ms < 0)
-		wait_ms = 20;
-	clock_gettime(CLOCK_REALTIME, &ts);
-	ts.tv_sec += wait_ms / 1000;
-	ts.tv_nsec += (wait_ms % 1000) * 1000000;
-	ts.tv_sec += ts.tv_nsec / 1000000000;
-	ts.tv_nsec %= 1000000000;
-	pthread_cond_timedwait(&usb->cond, &usb->lock, &ts);
-}
-
-static void	usb_wait_turn(t_usb *usb, t_coder *coder, long long my_seq)
-{
-	t_time	remaining;
-
-	while (!burnout_check(coder))
-	{
-		if (usb->held || usb->queue.items[0].seq != my_seq)
-			usb_wait(usb, 20);
-		else
-		{
-			remaining = usb->available_at
-				- get_time(coder->args->start_time);
-			if (remaining <= 0)
-				break ;
-			usb_wait(usb, remaining);
-		}
-	}
-}
-
-int	usb_take(t_usb *usb, t_coder *coder)
-{
-	t_request	req;
-	long long	my_seq;
-
-	req = build_request(coder);
 	pthread_mutex_lock(&usb->lock);
 	req.seq = usb->next_seq++;
-	my_seq = req.seq;
 	pqueue_push(&usb->queue, req, coder->args->scheduler);
-	usb_wait_turn(usb, coder, my_seq);
-	if (burnout_check(coder))
-		return (pthread_mutex_unlock(&usb->lock), 1);
-	pqueue_pop(&usb->queue, coder->args->scheduler);
-	usb->held = 1;
 	pthread_mutex_unlock(&usb->lock);
-	return (0);
+	return (req.seq);
+}
+
+static int	usb_ready(t_usb *usb, long long seq, t_coder *coder)
+{
+	return (!usb->held && usb->queue.items[0].seq == seq
+		&& get_time(coder->args->start_time) >= usb->available_at);
+}
+
+static int	try_take_pair(t_usb *first, t_usb *second, t_coder *coder,
+	long long seq_f, long long seq_s)
+{
+	int	ready;
+
+	pthread_mutex_lock(&first->lock);
+	pthread_mutex_lock(&second->lock);
+	ready = usb_ready(first, seq_f, coder) && usb_ready(second, seq_s, coder);
+	if (ready)
+	{
+		pqueue_pop(&first->queue, coder->args->scheduler);
+		pqueue_pop(&second->queue, coder->args->scheduler);
+		first->held = 1;
+		second->held = 1;
+	}
+	pthread_mutex_unlock(&second->lock);
+	pthread_mutex_unlock(&first->lock);
+	return (ready);
+}
+
+int	usb_take_pair(t_usb *first, t_usb *second, t_coder *coder)
+{
+	t_request	req;
+	long long	seq_f;
+	long long	seq_s;
+
+	req = build_request(coder);
+	seq_f = usb_register(first, req, coder);
+	seq_s = usb_register(second, req, coder);
+	while (!burnout_check(coder))
+	{
+		if (try_take_pair(first, second, coder, seq_f, seq_s))
+			return (0);
+		usleep(1000);
+	}
+	return (1);
 }
 
 void	usb_release(t_usb *usb, t_coder *coder)
