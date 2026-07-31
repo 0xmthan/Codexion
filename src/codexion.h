@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 00:33:06 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 01:17:24 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,6 @@ typedef struct s_usb
 {
 	int				usb_id;
 	pthread_mutex_t	lock;
-	pthread_cond_t	cond;
 	int				held;
 	long long		next_seq;
 	t_time			available_at;

@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 00:36:45 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 01:17:28 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,6 @@ static t_usb	*make_usb_list(int count)
 		if (!usb_list[i].queue.items)
 			return (NULL);
 		pthread_mutex_init(&usb_list[i].lock, NULL);
-		pthread_cond_init(&usb_list[i].cond, NULL);
 	}
 	return (usb_list);
 }

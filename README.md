@@ -45,12 +45,18 @@ All arguments are mandatory.
 
 ## Blocking cases handled
 
-- **Deadlock (Coffman's conditions):** dongles are picked up in a fixed
-  asymmetric order (odd coder IDs take left-then-right, even IDs take
-  right-then-left), breaking the circular-wait condition.
-- **Starvation:** each dongle keeps a priority queue of pending requests;
-  `fifo` serves arrival order and `edf` serves the earliest burnout deadline
-  first, so no coder is perpetually skipped.
+- **Deadlock (Coffman's conditions):** a coder never holds one dongle while
+  waiting for the other — `try_take_pair` takes both or neither, under both
+  locks, which removes hold-and-wait. The mutexes themselves are always locked
+  in a fixed asymmetric order (odd coder IDs go left-then-right, even IDs
+  right-then-left), so the lock-order graph stays acyclic.
+- **Starvation and circular wait:** each dongle keeps a priority queue of
+  pending requests; `fifo` serves arrival order and `edf` the earliest burnout
+  deadline first, so no coder is perpetually skipped. A coder registers on both
+  of its dongles as a single atomic event, which places all pending requests in
+  a strict total order. Without that, the queue heads could form a ring in which
+  every coder is head of one of its dongles and none is head of both — a state
+  no one can leave, since a blocked coder never releases its place in line.
 - **Cooldown:** a dongle stores `available_at` on release and is only handed
   out again once the current time passes it.
 - **Precise burnout detection:** a dedicated monitor thread polls every ~1ms
@@ -65,13 +71,13 @@ All arguments are mandatory.
   between the coder's own thread and the monitor thread.
 - `have_burnout_mutex` guards the shared stop flag checked by every coder and
   the monitor.
-- `lock` + `cond` (per dongle) protect the dongle's state and its request
-  queue. A coder waits on the condition variable (bounded
-  `pthread_cond_timedwait`) until it reaches the head of the queue and the
-  cooldown has elapsed; `pthread_cond_broadcast` wakes waiters on release.
-- Example: two coders requesting the same dongle both push a timestamped
-  request under the dongle's `lock`; only the queue's head is ever allowed to
-  take the dongle, which prevents both from acquiring it at once.
+- `lock` (per dongle) protects the dongle's `held` flag, its `available_at`
+  cooldown, and its request queue. A coder registers on both of its dongles in
+  one atomic step (both locks held), then retries every 200µs until it is the
+  head of both queues, neither dongle is held, and both cooldowns have elapsed.
+- Example: two coders requesting the same dongle both push a request under the
+  dongle's `lock`; only the queue's head is ever allowed to take the dongle,
+  which prevents both from acquiring it at once.
 
 ### Resources
 

@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 16:17:56 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 11:49:23 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 01:24:01 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,17 +72,16 @@ int	parse_args(int argc, char **argv, t_arg *args)
 
 int	parse_err(int err)
 {
-	static char	*msg[8] = {
-		"Invalid number_of_coders\n",
-		"Invalid time_to_burnout\n",
-		"Invalid time_to_compile\n",
-		"Invalid time_to_debug\n",
-		"Invalid time_to_refactor\n",
-		"Invalid number_of_compiles_required\n",
-		"Invalid dongle_cooldown\n",
-		"Invalid scheduler\n"
-	};
+	char	*msg[8];
 
+	msg[0] = "Invalid number_of_coders\n";
+	msg[1] = "Invalid time_to_burnout\n";
+	msg[2] = "Invalid time_to_compile\n";
+	msg[3] = "Invalid time_to_debug\n";
+	msg[4] = "Invalid time_to_refactor\n";
+	msg[5] = "Invalid number_of_compiles_required\n";
+	msg[6] = "Invalid dongle_cooldown\n";
+	msg[7] = "Invalid scheduler\n";
 	if (err == -1)
 		printf("usage: ./codexion number_of_coders time_to_burnout"
 			" time_to_compile time_to_debug\n       time_to_refactor"

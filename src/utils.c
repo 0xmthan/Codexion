@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 00:37:12 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 01:15:45 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,6 @@ int	free_destroy(t_coder **coders)
 	while (++i < args->number_of_coders)
 	{
 		return_val += pthread_mutex_destroy(&args->usb_list[i].lock);
-		return_val += pthread_cond_destroy(&args->usb_list[i].cond);
 		free(args->usb_list[i].queue.items);
 	}
 	return_val += pthread_mutex_destroy(&args->have_burnout_mutex);
