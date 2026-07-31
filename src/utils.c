@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 00:30:01 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 00:37:12 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,8 @@ static t_time	monotonic_time(t_time ns_per_unit)
 	struct timespec	ts;
 
 	clock_gettime(CLOCK_MONOTONIC, &ts);
-	return (ts.tv_sec * (1000000000LL / ns_per_unit) + ts.tv_nsec / ns_per_unit);
+	return (ts.tv_sec * (1000000000LL / ns_per_unit)
+		+ ts.tv_nsec / ns_per_unit);
 }
 
 t_time	get_time(t_time start_time)
@@ -48,34 +49,6 @@ int	ft_wait(t_coder *coder, int duration_ms)
 		now = monotonic_time(1000);
 	}
 	return (0);
-}
-
-int	coder_take_dongles(t_coder *coder)
-{
-	t_usb	*first;
-	t_usb	*second;
-
-	if (coder->coder_id % 2 != 0)
-	{
-		first = coder->left_usb;
-		second = coder->right_usb;
-	}
-	else
-	{
-		first = coder->right_usb;
-		second = coder->left_usb;
-	}
-	if (usb_take_pair(first, second, coder))
-		return (1);
-	if (print_coder_action(coder, dongle) || print_coder_action(coder, dongle))
-		return (usb_release(first, coder), usb_release(second, coder), 1);
-	return (0);
-}
-
-void	coder_release_dongles(t_coder *coder)
-{
-	usb_release(coder->left_usb, coder);
-	usb_release(coder->right_usb, coder);
 }
 
 int	join_all_threads(t_coder **coders)

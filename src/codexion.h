@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/31 23:51:34 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 00:33:06 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define CODEXION_H
 
 # include <string.h>
-# include <stdbool.h>
 # include <stdio.h>
 # include <limits.h>
 # include <pthread.h>

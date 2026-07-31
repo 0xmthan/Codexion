@@ -6,42 +6,11 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/31 23:55:20 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 00:36:45 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
-
-int	burnout_check(t_coder *coder)
-{
-	pthread_mutex_lock(&coder->args->have_burnout_mutex);
-	if (coder->args->have_burnout == 1)
-		return (pthread_mutex_unlock(&coder->args->have_burnout_mutex), 1);
-	return (pthread_mutex_unlock(&coder->args->have_burnout_mutex), 0);
-}
-
-void	*coder_todo(void *v_coder)
-{
-	t_coder	*coder;
-
-	coder = (t_coder *)v_coder;
-	if (coder->args->number_of_coders > 1
-		&& (coder->coder_id % 2 == 0
-			|| coder->coder_id == coder->args->number_of_coders))
-		ft_wait(coder, coder->args->time_to_compile / 2);
-	while (1)
-	{
-		if (burnout_check(coder))
-			break ;
-		if (coder_compile(coder))
-			break ;
-		if (coder_debug(coder))
-			break ;
-		if (coder_refactor(coder))
-			break ;
-	}
-	return (NULL);
-}
 
 static t_usb	*make_usb_list(int count)
 {
@@ -67,6 +36,57 @@ static t_usb	*make_usb_list(int count)
 		pthread_cond_init(&usb_list[i].cond, NULL);
 	}
 	return (usb_list);
+}
+
+int	coder_take_dongles(t_coder *coder)
+{
+	t_usb	*first;
+	t_usb	*second;
+
+	if (coder->coder_id % 2 != 0)
+	{
+		first = coder->left_usb;
+		second = coder->right_usb;
+	}
+	else
+	{
+		first = coder->right_usb;
+		second = coder->left_usb;
+	}
+	if (usb_take_pair(first, second, coder))
+		return (1);
+	if (print_coder_action(coder, dongle) || print_coder_action(coder, dongle))
+		return (usb_release(first, coder), usb_release(second, coder), 1);
+	return (0);
+}
+
+void	coder_release_dongles(t_coder *coder)
+{
+	usb_release(coder->left_usb, coder);
+	usb_release(coder->right_usb, coder);
+}
+
+void	*coder_todo(void *v_coder)
+{
+	t_coder	*coder;
+
+	coder = (t_coder *)v_coder;
+	if (coder->args->number_of_coders > 1
+		&& (coder->coder_id % 2 == 0
+			|| coder->coder_id == coder->args->number_of_coders))
+		ft_wait(coder, coder->args->time_to_compile / 2);
+	while (1)
+	{
+		if (burnout_check(coder))
+			break ;
+		if (coder_compile(coder))
+			break ;
+		if (coder_debug(coder))
+			break ;
+		if (coder_refactor(coder))
+			break ;
+	}
+	return (NULL);
 }
 
 int	init_coders(t_arg *args, t_coder **coders)

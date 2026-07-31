@@ -6,11 +6,19 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 13:04:59 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 20:16:36 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 00:36:39 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+int	burnout_check(t_coder *coder)
+{
+	pthread_mutex_lock(&coder->args->have_burnout_mutex);
+	if (coder->args->have_burnout == 1)
+		return (pthread_mutex_unlock(&coder->args->have_burnout_mutex), 1);
+	return (pthread_mutex_unlock(&coder->args->have_burnout_mutex), 0);
+}
 
 static int	check_coder(t_coder *coder)
 {
