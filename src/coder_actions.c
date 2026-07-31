@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/19 23:03:44 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 20:23:58 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/31 23:42:41 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,14 +38,14 @@ int	coder_debug(t_coder *coder)
 {
 	if (burnout_check(coder) || print_coder_action(coder, debug))
 		return (1);
-	return (usleep(coder->args->time_to_debug * 1000), 0);
+	return (ft_wait(coder, coder->args->time_to_debug));
 }
 
 int	coder_refactor(t_coder *coder)
 {
 	if (burnout_check(coder) || print_coder_action(coder, refactor))
 		return (1);
-	return (usleep(coder->args->time_to_refactor * 1000), 0);
+	return (ft_wait(coder, coder->args->time_to_refactor));
 }
 
 static int	single_coder_compile(t_coder *coder)
@@ -73,6 +73,7 @@ int	coder_compile(t_coder *coder)
 	pthread_mutex_unlock(&coder->compile_mutex);
 	if (print_coder_action(coder, compile))
 		return (coder_release_dongles(coder), 1);
-	usleep(coder->args->time_to_compile * 1000);
+	if (ft_wait(coder, coder->args->time_to_compile))
+		return (coder_release_dongles(coder), 1);
 	return (coder_release_dongles(coder), 0);
 }

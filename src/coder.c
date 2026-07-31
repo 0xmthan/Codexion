@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/25 20:14:57 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/31 23:55:20 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,10 @@ void	*coder_todo(void *v_coder)
 	t_coder	*coder;
 
 	coder = (t_coder *)v_coder;
+	if (coder->args->number_of_coders > 1
+		&& (coder->coder_id % 2 == 0
+			|| coder->coder_id == coder->args->number_of_coders))
+		ft_wait(coder, coder->args->time_to_compile / 2);
 	while (1)
 	{
 		if (burnout_check(coder))

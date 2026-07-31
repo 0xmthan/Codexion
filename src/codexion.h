@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/31 20:15:24 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/31 23:51:34 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 # include <limits.h>
 # include <pthread.h>
 # include <stdlib.h>
-# include <unistd.h> // usleep
+# include <unistd.h>
 
 typedef long long		t_time;
 typedef struct s_coder	t_coder;
@@ -114,5 +114,6 @@ void	pqueue_pop(t_pqueue *pq, enum e_scheduler s);
 int		usb_take_pair(t_usb *first, t_usb *second, t_coder *coder);
 void	usb_release(t_usb *usb, t_coder *coder);
 t_time	get_time(t_time start_time);
+int		ft_wait(t_coder *coder, int duration_ms);
 
 #endif

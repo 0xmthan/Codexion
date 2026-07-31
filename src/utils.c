@@ -6,21 +6,48 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/20 00:17:14 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/31 20:15:34 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 00:30:01 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-t_time	get_time(t_time start_time)
+static t_time	monotonic_time(t_time ns_per_unit)
 {
 	struct timespec	ts;
 
 	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return (ts.tv_sec * (1000000000LL / ns_per_unit) + ts.tv_nsec / ns_per_unit);
+}
+
+t_time	get_time(t_time start_time)
+{
+	t_time	now;
+
+	now = monotonic_time(1000000);
 	if (start_time == -1)
-		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000);
-	else
-		return (ts.tv_sec * 1000LL + ts.tv_nsec / 1000000 - start_time);
+		return (now);
+	return (now - start_time);
+}
+
+int	ft_wait(t_coder *coder, int duration_ms)
+{
+	t_time	end;
+	t_time	now;
+
+	now = monotonic_time(1000);
+	end = now + duration_ms * 1000LL;
+	while (now < end)
+	{
+		if (burnout_check(coder))
+			return (1);
+		if (end - now > 500)
+			usleep(500);
+		else
+			usleep(end - now);
+		now = monotonic_time(1000);
+	}
+	return (0);
 }
 
 int	coder_take_dongles(t_coder *coder)

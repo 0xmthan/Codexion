@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/25 17:59:32 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/31 20:15:21 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/07/31 22:41:47 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ int	usb_take_pair(t_usb *first, t_usb *second, t_coder *coder)
 	{
 		if (try_take_pair(first, second, coder, seq_f, seq_s))
 			return (0);
-		usleep(1000);
+		usleep(200);
 	}
 	return (1);
 }
