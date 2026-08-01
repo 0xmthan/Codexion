@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/25 17:53:03 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/07/26 12:48:06 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 16:32:13 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,8 @@ static void	sift_down(t_pqueue *pq, int i, enum e_scheduler s)
 
 void	pqueue_push(t_pqueue *pq, t_request req, enum e_scheduler s)
 {
+	if (pq->size >= pq->capacity)
+		return ;
 	pq->items[pq->size] = req;
 	pq->size++;
 	sift_up(pq, pq->size - 1, s);

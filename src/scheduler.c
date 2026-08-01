@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/25 17:59:32 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 01:24:04 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 16:32:16 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ static void	usb_register_pair(t_usb *first, t_usb *second, t_coder *coder,
 {
 	t_request	req;
 
-	req.coder = coder;
 	pthread_mutex_lock(&coder->compile_mutex);
 	req.deadline = coder->last_compile + coder->args->time_to_burnout;
 	pthread_mutex_unlock(&coder->compile_mutex);

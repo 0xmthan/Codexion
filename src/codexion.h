@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 15:52:30 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 16:22:28 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ enum e_coder_action
 
 typedef struct s_request
 {
-	t_coder		*coder;
 	t_time		deadline;
 	long long	seq;
 }	t_request;
@@ -55,7 +54,6 @@ typedef struct s_pqueue
 
 typedef struct s_usb
 {
-	int				usb_id;
 	pthread_mutex_t	lock;
 	int				held;
 	long long		next_seq;
