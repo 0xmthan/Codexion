@@ -6,11 +6,27 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 16:17:56 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 01:24:01 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 15:34:36 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
+
+int	free_usb_list(t_usb *usb_list, int count)
+{
+	int	i;
+	int	ret;
+
+	ret = 0;
+	i = -1;
+	while (++i < count)
+	{
+		ret += pthread_mutex_destroy(&usb_list[i].lock);
+		free(usb_list[i].queue.items);
+	}
+	free(usb_list);
+	return (ret);
+}
 
 static int	parse_int(char *ch)
 {

@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 01:17:24 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 15:34:00 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,6 +107,7 @@ int		is_all_eaten_enough(t_coder **coders);
 int		coder_take_dongles(t_coder *coder);
 void	coder_release_dongles(t_coder *coder);
 int		free_destroy(t_coder **coders);
+int		free_usb_list(t_usb *usb_list, int count);
 void	pqueue_push(t_pqueue *pq, t_request req, enum e_scheduler s);
 void	pqueue_pop(t_pqueue *pq, enum e_scheduler s);
 int		usb_take_pair(t_usb *first, t_usb *second, t_coder *coder);

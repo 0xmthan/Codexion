@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/11 23:15:02 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 01:17:28 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 15:33:57 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,7 @@ static t_usb	*make_usb_list(int count)
 		usb_list[i].queue.capacity = count;
 		usb_list[i].queue.items = malloc(sizeof(t_request) * count);
 		if (!usb_list[i].queue.items)
-			return (NULL);
+			return (free_usb_list(usb_list, i), NULL);
 		pthread_mutex_init(&usb_list[i].lock, NULL);
 	}
 	return (usb_list);
@@ -98,7 +98,7 @@ int	init_coders(t_arg *args, t_coder **coders)
 		return (1);
 	args->usb_list = make_usb_list(args->number_of_coders);
 	if (!args->usb_list)
-		return (1);
+		return (free(*coders), 1);
 	pthread_mutex_init(&args->printf_mutex, NULL);
 	pthread_mutex_init(&args->have_burnout_mutex, NULL);
 	n = args->number_of_coders;
