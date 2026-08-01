@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/15 15:49:40 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 15:34:00 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 15:52:30 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <pthread.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <time.h>
 
 typedef long long		t_time;
 typedef struct s_coder	t_coder;

@@ -6,7 +6,7 @@
 /*   By: mtaheri@student.42istanbul.com.tr          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/21 13:04:59 by mtaheri           #+#    #+#             */
-/*   Updated: 2026/08/01 00:36:39 by mtaheri          ###   ########.fr       */
+/*   Updated: 2026/08/01 15:52:42 by mtaheri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,7 @@ int	is_all_eaten_enough(t_coder **coders)
 	return (0);
 }
 
-void	*monitor(void *v_coders)
+static void	*monitor(void *v_coders)
 {
 	t_coder	*coders;
 	int		i;
